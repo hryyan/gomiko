@@ -3,6 +3,7 @@ package cisco
 import (
 	"errors"
 	"fmt"
+	"regexp"
 	"strings"
 
 	"github.com/hryyan/gomiko/pkg/driver"
@@ -24,7 +25,7 @@ func (d *CSCODevice) Connect() error {
 	if err != nil {
 		return err
 	}
-	d.Prompt = prompt
+	d.Prompt = regexp.QuoteMeta(prompt)
 	return d.sessionPreparation()
 
 }
